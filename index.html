@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KOAT 작업 포트폴리오</title>
+<meta name="description" content="특허, 내규, 국회 회의록처럼 찾고 읽기 어려운 문서를 검색·분석·작성까지 이어지는 서비스로 만든 작업물 7개를 소개합니다.">
+<meta name="theme-color" content="#08834b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KOAT 작업 포트폴리오">
+<meta property="og:description" content="AIS, 특허 기술소개영상 스킬, 국유특허 업무 보조 MCP, 내규똑똑, 범용 내규 MCP, 유니코팜, 농해수위 인사이트">
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2308834b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: 벤처 홈페이지 — 상단 메뉴, 큰 제목의 첫 화면, 분야 필터, 3열 카드 그리드(카드 위 실제 화면), 어두운 바닥글. 강조색은 초록 하나. */
+:root{
+  --bg:#ffffff; --surface:#f4f5f7; --card:#ffffff; --ink:#191a1c; --muted:#6b6f76; --line:#e6e8eb;
+  --yellow:#08834b; --yellow-ink:#ffffff; --soft:#d3f3e1; --chip:#eef0f3; --foot:#191a1c; --foot-ink:#d7d9dd;
+  --shadow:0 1px 2px rgba(25,26,28,.04),0 8px 28px rgba(25,26,28,.06);
+  --font:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--yellow:#3ddc97;--yellow-ink:#04281a;--soft:#164d34;--bg:#111214;--surface:#17181b;--card:#1d1f23;--ink:#f1f2f4;--muted:#a2a6ad;--line:#2b2e33;--chip:#26292e;--foot:#0a0a0b;--foot-ink:#b9bcc2;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25);color-scheme:dark}}
+:root[data-theme="dark"]{--yellow:#3ddc97;--yellow-ink:#04281a;--soft:#164d34;--bg:#111214;--surface:#17181b;--card:#1d1f23;--ink:#f1f2f4;--muted:#a2a6ad;--line:#2b2e33;--chip:#26292e;--foot:#0a0a0b;--foot-ink:#b9bcc2;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:12px}
+.in{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* 상단 메뉴 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.03em;text-decoration:none}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--yellow);color:var(--yellow-ink);font-style:normal;font-size:16px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+
+/* 첫 화면 */
+.hero{padding-block:88px 56px}
+.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.12;font-weight:900;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--soft) 58% 92%,transparent 92%);color:inherit;padding:0 .04em}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--muted);margin:24px 0 0;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--yellow);color:var(--yellow-ink)}
+.btn.y:hover{filter:brightness(1.08)}
+.btn.g{background:var(--chip);color:var(--ink)}
+.btn.g:hover{background:var(--line)}
+
+/* 작업물 */
+.works{background:var(--surface);padding-block:72px 96px}
+.works h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.04em;margin:0;line-height:1.2}
+.works .sub{color:var(--muted);margin:10px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 28px}
+.filters button{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--font);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{perspective:1600px;min-width:0;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.flip{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.front,.back{-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:28px}
+.front{height:100%;background:var(--card);padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow);overflow:hidden}
+.back{position:absolute;inset:0;transform:rotateY(180deg);background:var(--yellow);color:var(--yellow-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;box-shadow:var(--shadow)}
+.back .ring{width:56px;height:56px;border-radius:50%;border:4px solid color-mix(in srgb,var(--yellow-ink) 30%,transparent);border-top-color:var(--yellow-ink);animation:spin .9s linear infinite}
+.back b{font-size:clamp(22px,2.4vw,28px);font-weight:900;letter-spacing:-.035em;line-height:1.25}
+.back small{font-size:14px;opacity:.85;word-break:break-all}
+.back a{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--yellow-ink);color:var(--yellow);font-weight:700;text-decoration:none;font-size:15px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}.back .ring{animation:none}}
+.card:hover{transform:translateY(-4px)}
+.card[hidden]{display:none}
+.card.wide{grid-column:span 2}
+.card.wide ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:8px 24px}
+.grid.filtered .card.wide{grid-column:auto}
+.grid.filtered .card.wide ul{display:flex}
+.shot{margin:-28px -28px 4px;aspect-ratio:16/10;overflow:hidden;border-radius:28px 28px 0 0;background:var(--chip);border-bottom:1px solid var(--line);max-width:none}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.card:hover .shot img{transform:scale(1.03)}
+.shot.code{background:#0f1a15;color:#c9f2db;white-space:nowrap;font:500 12.5px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.shot.code em{font-style:normal;color:#6ee7a8}
+.shot.code small{color:#7c9a8b;font-size:12px;margin-bottom:8px}
+.card.wide .shot{aspect-ratio:auto;height:clamp(220px,24vw,300px)}
+@media (max-width:640px){.shot{margin:-24px -24px 4px;border-radius:24px 24px 0 0}.front,.back{border-radius:24px}}
+.icon{display:none}
+.icon svg{width:32px;height:32px;stroke:var(--yellow-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kind{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.card h3{font-size:23px;line-height:1.3;font-weight:900;letter-spacing:-.035em;margin:-8px 0 0}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.card li{display:flex;gap:10px}
+.card li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-top:.62em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tags span{font-size:12.5px;font-weight:500;background:var(--chip);border-radius:999px;padding:4px 11px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px;font-weight:700;font-size:15px;text-decoration:none}
+.go span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--chip);transition:background .2s}
+.go:hover span{background:var(--yellow);color:var(--yellow-ink)}
+.go.off{color:var(--muted);font-weight:500}
+
+/* 원칙 */
+.how{padding-block:88px}
+.how h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-.04em;margin:0 0 32px;line-height:1.2}
+.how .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.how .g3 div{background:var(--surface);border-radius:28px;padding:28px}
+.how b{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;margin-bottom:8px}
+.how p{margin:0;color:var(--muted);font-size:15.5px}
+
+footer{background:var(--foot);color:var(--foot-ink);padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#fff}
+
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide+.card+.card+.card.wide{grid-column:auto}.card.wide+.card+.card+.card.wide ul{display:flex}}
+@media (max-width:640px){
+  nav ul{gap:18px;font-size:14px}
+  .hero{padding-block:56px 40px}
+  .grid,.how .g3{grid-template-columns:minmax(0,1fr)}
+  .card.wide{grid-column:auto}.card.wide ul{display:flex}
+  .front{padding:24px}
+}
+</style>
+<style>:root{color-scheme:light}@media (prefers-color-scheme:dark){:root{color-scheme:dark}}:root{padding-top:env(safe-area-inset-top,0px)}</style>
+</head>
+<body>
+<nav aria-label="주 메뉴">
+  <div class="in">
+    <a class="logo" href="#top"><i>K</i>KOAT 포트폴리오</a>
+    <ul>
+      <li><a href="#works">작업물</a></li>
+      <li><a href="#how">원칙</a></li>
+      <li><a href="https://github.com/kimjs3176-prog" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero in" id="top">
+  <h1>읽기 어려운 업무 문서를<br><mark>바로 쓰는 AI</mark>로</h1>
+  <p>특허, 내규, 국회 회의록처럼 찾고 읽기 어려운 문서를 검색·분석·작성까지 이어지는 서비스로 만듭니다.</p>
+  <div class="cta">
+    <a class="btn y" href="#works">작업물 보기</a>
+    <a class="btn g" href="https://github.com/kimjs3176-prog" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main class="works" id="works">
+  <div class="in">
+    <h2>작업물</h2>
+    <p class="sub">직접 기획하고 개발한 서비스 7개입니다.</p>
+    <div class="filters" role="group" aria-label="분야로 거르기">
+      <button type="button" data-f="all" aria-pressed="true">전체</button>
+      <button type="button" data-f="ip" aria-pressed="false">특허·기술사업화</button>
+      <button type="button" data-f="reg" aria-pressed="false">내규</button>
+      <button type="button" data-f="etc" aria-pressed="false">정책·체험</button>
+    </div>
+
+    <div class="grid">
+      <article class="card wide" data-k="ip">
+        <div class="flip"><div class="front">
+        <figure class="shot"><img src="shots/ais.jpg" alt="AIS 첫 화면 — 특허 검색창과 특허 인사이트 차트" loading="lazy" width="1200" height="750"></figure>
+        <span class="kind">특허·기술사업화</span>
+        <h3>AIS 농식품 특허 AI 기술분석</h3>
+        <p>특허를 잘 모르는 기술 수요자도 농식품 국유특허를 쉽게 이해하도록, AI가 특허를 한 장으로 요약하고 사업화 가능성을 평가합니다.</p>
+        <ul>
+          <li>KIPRIS 실시간 연동, 문장 한 줄 검색과 회사 조건 맞춤 추천</li>
+          <li>농진원 기술평가 모델 기반 사업화 점수·기술성숙도(TRL)</li>
+          <li>AI 요약서 900건, SMK 제작비 90% 절감</li>
+        </ul>
+        <div class="tags"><span>React</span><span>Supabase</span><span>Gemini</span></div>
+        <a class="go" href="https://atipsum.lovable.app" target="_blank" rel="noopener">서비스 열기<span aria-hidden="true">→</span></a>
+        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>AIS 농식품 특허 AI 기술분석<br>여는 중</b><small>atipsum.lovable.app</small><a href="https://atipsum.lovable.app" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
+      </article>
+
+      <article class="card" data-k="ip">
+        <div class="flip"><div class="front">
+        <figure class="shot"><img src="shots/video.jpg" alt="특허 기술소개영상 그린 에디토리얼 템플릿의 첫 장면 — 팽화미 쌀맥주 제조 기술" loading="lazy" width="1200" height="750"></figure>
+        <span class="kind">특허·기술사업화</span>
+        <h3>특허 기술소개영상 스킬</h3>
+        <p>출원번호나 엑셀 목록만 넣으면 명세서·청구항·도면을 모아 기술소개 영상을 만들어 주는 Claude Code 스킬입니다.</p>
+        <ul>
+          <li>KIPRIS Plus API로 명세서·청구항·도면 수집</li>
+          <li>템플릿 10종: 언팩, 카드뉴스(9:16), 키네틱, 뉴스룸 등</li>
+          <li>한국어 나레이션, 원본 엑셀에 영상 파일명 기재</li>
+        </ul>
+        <div class="tags"><span>Claude Code 스킬</span><span>HyperFrames</span><span>Python</span></div>
+        <a class="go" href="https://github.com/kimjs3176-prog/patent-video-skill" target="_blank" rel="noopener">GitHub에서 보기<span aria-hidden="true">→</span></a>
+        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>특허 기술소개영상 스킬<br>여는 중</b><small>github.com/kimjs3176-prog/patent-video-skill</small><a href="https://github.com/kimjs3176-prog/patent-video-skill" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
+      </article>
+
+      <article class="card" data-k="ip">
+        <div class="flip"><div class="front">
+        <figure class="shot"><img src="shots/patlaw.jpg" alt="국가직무발명특허권등 업무 보조 도구 안내 페이지 — MCP 연결 주소와 3단계 시작 안내" loading="lazy" width="1200" height="750"></figure>
+        <span class="kind">특허·기술사업화</span>
+        <h3>국유특허 업무 보조 MCP</h3>
+        <p>국가 직무발명·국유특허 업무를 법령 조항 단위로 계산·판정하고, 근거 조문까지 붙여 주는 MCP 서버입니다.</p>
+        <ul>
+          <li>직무발명 신고·승계·보상·처분, 실시료 산정과 계약 검토</li>
+          <li>연차료·존속기간 등 권리 유지 기한 계산</li>
+          <li>국가법령정보센터 원문과 KIPRIS 특허 정보로 근거 확인</li>
+        </ul>
+        <div class="tags"><span>MCP 도구 26개</span><span>국가법령정보센터</span><span>KIPRIS</span></div>
+        <a class="go" href="https://patent-law-mcp.vercel.app/" target="_blank" rel="noopener">연결 안내 보기<span aria-hidden="true">→</span></a>
+        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>국유특허 업무 보조 MCP<br>여는 중</b><small>patent-law-mcp.vercel.app</small><a href="https://patent-law-mcp.vercel.app/" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
+      </article>
+
+      <article class="card wide" data-k="reg">
+        <div class="flip"><div class="front">
+        <figure class="shot"><img src="shots/law.jpg" alt="내규똑똑 첫 화면 — 가운데 검색창과 오른쪽 내규 에이전트·최근 개정된 내규" loading="lazy" width="1200" height="750"></figure>
+        <span class="kind">내규</span>
+        <h3>내규똑똑</h3>
+        <p>흩어진 사내 규정을 규정명·낱말·조문 번호로 찾고, 원문을 바로 읽는 임직원용 내규 검색·열람 서비스입니다.</p>
+        <ul>
+          <li>여러 규정과 법령을 한 화면에 나란히 놓는 열람 작업공간</li>
+          <li>Claude·ChatGPT에 연결하면 근거 조문과 함께 답변(MCP)</li>
+          <li>한 문장 지시로 개정안·신구조문대비표를 만드는 내규 에이전트</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>벡터 검색</span><span>MCP</span></div>
+        <a class="go" href="https://koat-law.vercel.app" target="_blank" rel="noopener">서비스 열기<span aria-hidden="true">→</span></a>
+        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>내규똑똑<br>여는 중</b><small>koat-law.vercel.app</small><a href="https://koat-law.vercel.app" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
+      </article>
+
+      <article class="card" data-k="reg">
+        <div class="flip"><div class="front">
+        <figure class="shot code" aria-label="범용 내규 MCP가 제공하는 도구 목록"><small>// MCP tools · 6</small><span><em>alio_search_regulations</em> 알리오 공시 규정 찾기</span><span><em>alio_get_regulation</em> 현행 조문 읽기</span><span><em>alio_compare_values</em> 다른 기관 수치 비교</span><span><em>amend_regulation</em> 개정문·대비표·검증</span><span><em>enact_regulation</em> 제정안 작성·점검</span><span><em>check_regulation</em> 조문 형식 점검</span></figure>
+        <span class="kind">내규</span>
+        <h3>범용 내규 MCP</h3>
+        <p>어느 기관의 규정이든 AI 도우미에서 개정·제정·점검할 수 있게 하는 범용 규정 제·개정 에이전트 MCP 서버입니다.</p>
+        <ul>
+          <li>알리오 공시 규정을 찾아 현행 조문을 읽고 다른 기관 수치와 비교</li>
+          <li>개정문·신구조문대비표·개정문 검증·조문 점검을 규칙으로 생성</li>
+          <li>결과를 한글(hwpx)·Word(docx) 문서로 내려받기</li>
+        </ul>
+        <div class="tags"><span>MCP</span><span>알리오</span><span>규칙 엔진</span></div>
+        <span class="go off">Claude·ChatGPT 커넥터로 연결해 사용</span>
+        </div><div class="back" aria-hidden="true"><b>범용 내규 MCP</b><small>웹 화면 없이 Claude·ChatGPT 같은 AI 도우미에<br>커넥터로 연결해 쓰는 서버입니다.</small></div></div>
+      </article>
+
+      <article class="card" data-k="etc">
+        <div class="flip"><div class="front">
+        <figure class="shot"><img src="shots/unico.jpg" alt="유니코팜 첫 화면 — 농장 배경의 농업 메타버스 입장 화면" loading="lazy" width="1200" height="750"></figure>
+        <span class="kind">정책·체험</span>
+        <h3>유니코팜</h3>
+        <p>한국농업기술진흥원과 함께하는 농업 메타버스입니다. 웹 브라우저에서 농업 현장을 둘러보고 체험합니다.</p>
+        <ul>
+          <li>논농사, 낚시, 스마트팜 체험</li>
+          <li>KOAT 체험관</li>
+        </ul>
+        <div class="tags"><span>메타버스</span><span>웹</span></div>
+        <a class="go" href="https://unico-farming.vercel.app/" target="_blank" rel="noopener">서비스 열기<span aria-hidden="true">→</span></a>
+        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>유니코팜<br>여는 중</b><small>unico-farming.vercel.app</small><a href="https://unico-farming.vercel.app/" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
+      </article>
+
+      <article class="card" data-k="etc">
+        <div class="flip"><div class="front">
+        <figure class="shot"><img src="shots/agrisea.jpg" alt="농해수위 인사이트 회의록 화면 — 회의 수·발언 수 지표와 최근 회의 목록" loading="lazy" width="1200" height="750"></figure>
+        <span class="kind">정책·체험</span>
+        <h3>농해수위 인사이트</h3>
+        <p>국회 농해수위 회의록을 지식그래프로 구조화해 국정감사 준비에 필요한 검색·요약·브리핑을 제공합니다.</p>
+        <ul>
+          <li>회의·발언·위원·피감기관·쟁점·정부 약속을 잇는 온톨로지</li>
+          <li>정부 약속마다 근거를 찾아 이행 여부 판정</li>
+          <li>기관·쟁점·위원별 국감 브리핑 내려받기</li>
+        </ul>
+        <div class="tags"><span>RDF/OWL</span><span>SPARQL</span><span>열린국회정보 API</span></div>
+        <a class="go" href="https://ax-rosy-seven.vercel.app" target="_blank" rel="noopener">서비스 열기<span aria-hidden="true">→</span></a>
+        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>농해수위 인사이트<br>여는 중</b><small>ax-rosy-seven.vercel.app</small><a href="https://ax-rosy-seven.vercel.app" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<section class="how in" id="how">
+  <h2>이렇게 만듭니다</h2>
+  <div class="g3">
+    <div><b>근거를 확인할 수 있게</b><p>AI가 인용한 조문과 특허 정보는 원문에 실제로 있는지 대조하고, 없는 내용은 결과에 넣지 않습니다.</p></div>
+    <div><b>사람이 마지막에 확인</b><p>AI 결과는 확인 대기 상태로 두고, 담당자가 검토한 뒤에만 문서로 내보냅니다.</p></div>
+    <div><b>다른 기관도 그대로</b><p>기관 설정과 원문 자료만 바꾸면 다른 기관에서도 같은 기능을 쓸 수 있게 설계합니다.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span class="logo"><i>K</i>KOAT 포트폴리오</span>
+    <span>github.com/kimjs3176-prog</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bs=document.querySelectorAll('.filters button'), cs=document.querySelectorAll('.card');
+  bs.forEach(function(b){ b.addEventListener('click',function(){
+    var f=b.dataset.f;
+    bs.forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+    cs.forEach(function(c){ c.hidden = f!=='all' && c.dataset.k!==f; });
+    document.querySelector('.grid').classList.toggle('filtered', f!=='all');
+  }); });
+
+  // 카드를 누르면(Enter 포함) 뒤집으며 서비스를 새 탭으로 연다. 팝업이 막히면 뒷면의 '새 탭에서 열기'로 연다
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cs.forEach(function(c){
+    var go = c.querySelector('a.go');
+    c.addEventListener('click', function(e){
+      if (e.target.closest('.back a')) return;            // 뒷면의 진짜 링크는 그대로 연다
+      e.preventDefault();
+      if (c.classList.contains('flipped')) return;
+      c.classList.add('flipped');
+      if (go) setTimeout(function(){
+        var t = document.createElement('a'); t.href = go.href; t.target = '_blank'; t.rel = 'noopener';
+        document.body.appendChild(t); t.click(); t.remove();
+      }, reduce ? 0 : 650);
+      setTimeout(function(){ c.classList.remove('flipped'); }, go ? 3200 : 2600);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
