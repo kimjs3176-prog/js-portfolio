@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JS 포트폴리오</title>
-<meta name="description" content="특허, 내규, 국회 회의록처럼 찾고 읽기 어려운 문서를 검색·분석·작성까지 이어지는 서비스로 만든 작업물 7개를 소개합니다.">
+<meta name="description" content="특허, 내규, 국회 회의록처럼 찾고 읽기 어려운 문서를 검색·분석·작성까지 이어지는 서비스로 만든 작업물 8개를 소개합니다.">
 <meta name="theme-color" content="#08834b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="JS 포트폴리오">
-<meta property="og:description" content="AIS, 특허 기술소개영상 스킬, 국유특허 업무 보조 MCP, 내규똑똑, 범용 내규 MCP, 유니코팜, 농해수위 인사이트">
+<meta property="og:description" content="AIS, 특허 기술소개영상 스킬, 국유특허 업무 보조 MCP, 내규똑똑, 범용 내규 MCP, KOAT 서무비서, 유니코팜, 농해수위 인사이트">
 <meta property="og:url" content="https://js-portfolio-henna-nine.vercel.app/">
 <meta property="og:image" content="https://js-portfolio-henna-nine.vercel.app/og.jpg">
 <link rel="canonical" href="https://js-portfolio-henna-nine.vercel.app/">
@@ -117,7 +117,7 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:40px calc(40px
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer .logo{color:#fff}
 
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide+.card+.card+.card.wide{grid-column:auto}.card.wide+.card+.card+.card.wide ul{display:flex}}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-column:auto}.card.wide ul{display:flex}}
 @media (max-width:640px){
   nav ul{gap:18px;font-size:14px}
   .hero{padding-block:56px 40px}
@@ -152,7 +152,7 @@ footer .logo{color:#fff}
 <main class="works" id="works">
   <div class="in">
     <h2>작업물</h2>
-    <p class="sub">직접 기획하고 개발한 서비스 7개입니다.</p>
+    <p class="sub">직접 기획하고 개발한 서비스 8개입니다.</p>
     <div class="filters" role="group" aria-label="분야로 거르기">
       <button type="button" data-f="all" aria-pressed="true">전체</button>
       <button type="button" data-f="ip" aria-pressed="false">특허·기술사업화</button>
@@ -209,7 +209,7 @@ footer .logo{color:#fff}
         </div><div class="back" aria-hidden="true"><span class="ring"></span><b>국유특허 업무 보조 MCP<br>여는 중</b><small>patent-law-mcp.vercel.app</small><a href="https://patent-law-mcp.vercel.app/" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
       </article>
 
-      <article class="card wide" data-k="reg">
+      <article class="card" data-k="reg">
         <div class="flip"><div class="front">
         <figure class="shot"><img src="shots/law.jpg" alt="내규똑똑 첫 화면 — 가운데 검색창과 오른쪽 내규 에이전트·최근 개정된 내규" loading="lazy" width="1200" height="750"></figure>
         <span class="kind">내규</span>
@@ -239,6 +239,22 @@ footer .logo{color:#fff}
         <div class="tags"><span>MCP</span><span>알리오</span><span>규칙 엔진</span></div>
         <a class="go" href="https://reg-agent-mcp.vercel.app/mcp" target="_blank" rel="noopener">연결 안내 보기<span aria-hidden="true">→</span></a>
         </div><div class="back" aria-hidden="true"><span class="ring"></span><b>범용 내규 MCP<br>여는 중</b><small>reg-agent-mcp.vercel.app/mcp</small><a href="https://reg-agent-mcp.vercel.app/mcp" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
+      </article>
+
+      <article class="card" data-k="reg">
+        <div class="flip"><div class="front">
+        <figure class="shot"><img src="shots/seomu.jpg" alt="KOAT 서무비서 첫 화면 — 상황 입력창과 업무 매뉴얼 목차, 서무비서가 돕는 4단계 안내" loading="lazy" width="1200" height="750"></figure>
+        <span class="kind">내규</span>
+        <h3>KOAT 서무비서</h3>
+        <p>출장·물품·행사·복무·결재 같은 서무 업무를 상황 문장 하나로 물으면, 절차부터 상신 전 반려 점검까지 돕는 서무 비서입니다.</p>
+        <ul>
+          <li>“출장 다녀와서 정산해야 해요”처럼 물으면 절차·서식·결재선과 근거 조문 안내</li>
+          <li>문장 속 날짜를 읽어 단계별 기한·D-day 계산, 휴일은 앞 근무일로</li>
+          <li>출장결과보고서 등 문서 초안과 출장 증빙·검수조서 양식 만들기</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>규칙+AI</span><span>HWPX·Excel</span></div>
+        <a class="go" href="https://koat-workplace-1.vercel.app/" target="_blank" rel="noopener">서비스 열기<span aria-hidden="true">→</span></a>
+        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>KOAT 서무비서<br>여는 중</b><small>koat-workplace-1.vercel.app</small><a href="https://koat-workplace-1.vercel.app/" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
       </article>
 
       <article class="card" data-k="etc">
