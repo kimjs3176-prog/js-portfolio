@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JS 포트폴리오</title>
-<meta name="description" content="특허, 내규, 국회 회의록처럼 찾고 읽기 어려운 문서를 검색·분석·작성까지 이어지는 서비스로 만든 작업물 8개를 소개합니다.">
+<meta name="description" content="특허, 내규, 국회 회의록처럼 찾고 읽기 어려운 문서를 검색·분석·작성까지 이어지는 서비스로 만든 작업물 6개를 소개합니다.">
 <meta name="theme-color" content="#08834b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="JS 포트폴리오">
-<meta property="og:description" content="AIS, 특허 기술소개영상 스킬, 국유특허 업무 보조 MCP, 내규똑똑, 범용 내규 MCP, KOAT 서무비서, 유니코팜, 농해수위 인사이트">
+<meta property="og:description" content="AIS, 특허 기술소개영상 스킬, 국유특허 업무 보조 MCP, 내규똑똑, 유니코팜, 농해수위 인사이트">
 <meta property="og:url" content="https://js-portfolio-henna-nine.vercel.app/">
 <meta property="og:image" content="https://js-portfolio-henna-nine.vercel.app/og.jpg">
 <link rel="canonical" href="https://js-portfolio-henna-nine.vercel.app/">
@@ -78,17 +78,12 @@ nav ul a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}.back .ring{animation:none}}
 .card:hover{transform:translateY(-4px)}
 .card[hidden]{display:none}
-.card.wide{grid-column:span 2}
-.card.wide ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:8px 24px}
-.grid.filtered .card.wide{grid-column:auto}
-.grid.filtered .card.wide ul{display:flex}
 .shot{margin:-28px -28px 4px;aspect-ratio:16/10;overflow:hidden;border-radius:28px 28px 0 0;background:var(--chip);border-bottom:1px solid var(--line);max-width:none}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .card:hover .shot img{transform:scale(1.03)}
 .shot.code{background:#0f1a15;color:#c9f2db;white-space:nowrap;font:500 12.5px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:2px}
 .shot.code em{font-style:normal;color:#6ee7a8}
 .shot.code small{color:#7c9a8b;font-size:12px;margin-bottom:8px}
-.card.wide .shot{aspect-ratio:auto;height:clamp(220px,24vw,300px)}
 @media (max-width:640px){.shot{margin:-24px -24px 4px;border-radius:24px 24px 0 0}.front,.back{border-radius:24px}}
 .icon{display:none}
 .icon svg{width:32px;height:32px;stroke:var(--yellow-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -117,12 +112,11 @@ footer{background:var(--foot);color:var(--foot-ink);padding-block:40px calc(40px
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer .logo{color:#fff}
 
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-column:auto}.card.wide ul{display:flex}}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   nav ul{gap:18px;font-size:14px}
   .hero{padding-block:56px 40px}
   .grid,.how .g3{grid-template-columns:minmax(0,1fr)}
-  .card.wide{grid-column:auto}.card.wide ul{display:flex}
   .front{padding:24px}
 }
 </style>
@@ -152,7 +146,7 @@ footer .logo{color:#fff}
 <main class="works" id="works">
   <div class="in">
     <h2>작업물</h2>
-    <p class="sub">직접 기획하고 개발한 서비스 8개입니다.</p>
+    <p class="sub">직접 기획하고 개발한 서비스 6개입니다.</p>
     <div class="filters" role="group" aria-label="분야로 거르기">
       <button type="button" data-f="all" aria-pressed="true">전체</button>
       <button type="button" data-f="ip" aria-pressed="false">특허·기술사업화</button>
@@ -161,7 +155,7 @@ footer .logo{color:#fff}
     </div>
 
     <div class="grid">
-      <article class="card wide" data-k="ip">
+      <article class="card" data-k="ip">
         <div class="flip"><div class="front">
         <figure class="shot"><img src="shots/ais.jpg" alt="AIS 첫 화면 — 특허 검색창과 특허 인사이트 차트" loading="lazy" width="1200" height="750"></figure>
         <span class="kind">특허·기술사업화</span>
@@ -211,50 +205,18 @@ footer .logo{color:#fff}
 
       <article class="card" data-k="reg">
         <div class="flip"><div class="front">
-        <figure class="shot"><img src="shots/law.jpg" alt="내규똑똑 첫 화면 — 가운데 검색창과 오른쪽 내규 에이전트·최근 개정된 내규" loading="lazy" width="1200" height="750"></figure>
+        <figure class="shot"><img src="shots/reg.jpg" alt="내규똑똑 첫 화면 — 가운데 내규 검색창과 오른쪽 내규 에이전트·법령 조회·개정알림" loading="lazy" width="1200" height="750"></figure>
         <span class="kind">내규</span>
         <h3>내규똑똑</h3>
-        <p>흩어진 사내 규정을 규정명·낱말·조문 번호로 찾고, 원문을 바로 읽는 임직원용 내규 검색·열람 서비스입니다.</p>
+        <p>ALIO에 공시된 기관이면 어디든 그 기관 내규를 찾고, 고치고, 새로 만드는 규정 제·개정 에이전트입니다. 웹 화면으로 쓰거나 AI 도우미에 커넥터로 연결합니다.</p>
         <ul>
-          <li>여러 규정과 법령을 한 화면에 나란히 놓는 열람 작업공간</li>
-          <li>Claude·ChatGPT에 연결하면 근거 조문과 함께 답변(MCP)</li>
-          <li>한 문장 지시로 개정안·신구조문대비표를 만드는 내규 에이전트</li>
+          <li>규정명·조문·낱말·문장으로 찾고 원문·별표·서식·신구 비교 열람</li>
+          <li>한 문장 지시로 개정안·개정문·신구조문대비표·심의 문서(hwpx·docx)</li>
+          <li>개정문 검증, 전체 내규 건강검진, Claude·ChatGPT용 MCP</li>
         </ul>
-        <div class="tags"><span>Python</span><span>벡터 검색</span><span>MCP</span></div>
-        <a class="go" href="https://koat-law.vercel.app" target="_blank" rel="noopener">서비스 열기<span aria-hidden="true">→</span></a>
-        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>내규똑똑<br>여는 중</b><small>koat-law.vercel.app</small><a href="https://koat-law.vercel.app" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
-      </article>
-
-      <article class="card" data-k="reg">
-        <div class="flip"><div class="front">
-        <figure class="shot"><img src="shots/regmcp.jpg" alt="범용 규정 제·개정 에이전트 MCP 안내 페이지 — 연결 주소와 claude.ai·ChatGPT 등록 방법" loading="lazy" width="1200" height="750"></figure>
-        <span class="kind">내규</span>
-        <h3>범용 내규 MCP</h3>
-        <p>어느 기관의 사규·내규·자치법규든 AI 도우미에서 개정·제정·점검할 수 있게 하는 범용 규정 제·개정 에이전트 MCP 서버입니다.</p>
-        <ul>
-          <li>알리오 공시 규정을 찾아 현행 조문을 읽고 다른 기관 수치와 비교</li>
-          <li>개정문·신구조문대비표·개정문 검증·조문 점검을 규칙으로 생성</li>
-          <li>결과를 한글(hwpx)·Word(docx) 문서로 내려받기</li>
-        </ul>
-        <div class="tags"><span>MCP</span><span>알리오</span><span>규칙 엔진</span></div>
-        <a class="go" href="https://reg-agent-mcp.vercel.app/mcp" target="_blank" rel="noopener">연결 안내 보기<span aria-hidden="true">→</span></a>
-        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>범용 내규 MCP<br>여는 중</b><small>reg-agent-mcp.vercel.app/mcp</small><a href="https://reg-agent-mcp.vercel.app/mcp" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
-      </article>
-
-      <article class="card" data-k="reg">
-        <div class="flip"><div class="front">
-        <figure class="shot"><img src="shots/seomu.jpg" alt="KOAT 서무비서 첫 화면 — 상황 입력창과 업무 매뉴얼 목차, 서무비서가 돕는 4단계 안내" loading="lazy" width="1200" height="750"></figure>
-        <span class="kind">내규</span>
-        <h3>KOAT 서무비서</h3>
-        <p>출장·물품·행사·복무·결재 같은 서무 업무를 상황 문장 하나로 물으면, 절차부터 상신 전 반려 점검까지 돕는 서무 비서입니다.</p>
-        <ul>
-          <li>“출장 다녀와서 정산해야 해요”처럼 물으면 절차·서식·결재선과 근거 조문 안내</li>
-          <li>문장 속 날짜를 읽어 단계별 기한·D-day 계산, 휴일은 앞 근무일로</li>
-          <li>출장결과보고서 등 문서 초안과 출장 증빙·검수조서 양식 만들기</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>규칙+AI</span><span>HWPX·Excel</span></div>
-        <a class="go" href="https://koat-workplace-1.vercel.app/" target="_blank" rel="noopener">서비스 열기<span aria-hidden="true">→</span></a>
-        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>KOAT 서무비서<br>여는 중</b><small>koat-workplace-1.vercel.app</small><a href="https://koat-workplace-1.vercel.app/" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
+        <div class="tags"><span>Python</span><span>MCP</span><span>알리오</span></div>
+        <a class="go" href="https://reg-agent.vercel.app" target="_blank" rel="noopener">서비스 열기<span aria-hidden="true">→</span></a>
+        </div><div class="back" aria-hidden="true"><span class="ring"></span><b>내규똑똑<br>여는 중</b><small>reg-agent.vercel.app</small><a href="https://reg-agent.vercel.app" target="_blank" rel="noopener" tabindex="-1">새 탭에서 열기</a></div></div>
       </article>
 
       <article class="card" data-k="etc">
