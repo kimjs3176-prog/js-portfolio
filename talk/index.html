@@ -7,10 +7,7 @@
 <meta name="description" content="한국농업기술진흥원 — 농식품 특허 AI 기술분석(AIS)을 중심으로 본 공공분야 AI 활용 사례 4가지">
 <meta name="theme-color" content="#04110c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2304110c'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%235ef2a8'%3EAX%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 <!--
   만든 방법
   - 고정 16:9 스테이지(1920×1080)·슬라이드 전환·키보드/터치 탐색: frontend-slides (MIT, © 2025 Zara Zhang)
@@ -19,7 +16,8 @@
     https://github.com/joepUI/motion-ref-skill  ref/12-data-viz.md · ref/03-text-data.md
   - "슬라이드마다 질문 먼저, 이해를 돕는 변화에만 모션, 멈춘 화면에 결과가 남게": anim-slides (MIT, © 2026 Kehan Liu)
     https://github.com/KehanLiu/anim-slides  references/motion-verbs.md (travel·grow·count·stack)
-  - 3D 배경: three.js r170 (MIT)
+  - 3D 배경: three.js r170 (MIT) — vendor/에 내장해 오프라인에서도 동작
+  - 글꼴: Pretendard · Bricolage Grotesque · JetBrains Mono (SIL OFL 1.1) — vendor/fonts/
 -->
 <style>
 /* ===========================================
@@ -52,7 +50,7 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
   --panel:rgba(6,26,19,.66); --panel-2:rgba(12,44,33,.72); --line:rgba(150,240,200,.16); --line-2:rgba(150,240,200,.32);
   --kr:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --disp:"Bricolage Grotesque","Pretendard Variable",Pretendard,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,"Pretendard Variable",monospace;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 body{font-family:var(--kr);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;background:var(--deep)}
@@ -393,7 +391,7 @@ h2 em,h1 em{font-style:normal;color:var(--mint)}
 .credits{position:absolute;left:120px;right:120px;bottom:96px;font:500 14px/1.7 var(--mono);color:var(--faint);letter-spacing:.02em}
 </style>
 <!-- three.js (MIT) -->
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.min.js"}}</script>
+<script src="vendor/three.global.js"></script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -889,7 +887,7 @@ h2 em,h1 em{font-style:normal;color:var(--mint)}
      field  : 특허 데이터 밭 — 높이가 물결치는 기둥과 떠오르는 씨앗
      =========================================== -->
 <script type="module">
-import * as THREE from 'three';
+const THREE = window.THREE;
 
 const canvas = document.getElementById('bg');
 const veil = document.getElementById('veil');
@@ -897,9 +895,9 @@ const tagsEl = document.getElementById('tags');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let renderer;
-try {
+if (THREE) try {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-} catch (e) { console.warn('WebGL 사용 불가 — 3D 배경 없이 진행', e); }
+} catch (e) { renderer = null; console.warn('WebGL 사용 불가 — 3D 배경 없이 진행', e); }
 
 if (renderer) {
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
