@@ -5,10 +5,13 @@
 - `index.html` 한 파일과 `shots/`(카드 스크린샷), `og.jpg`(공유 미리보기 이미지)로 이루어져 있습니다. 빌드 과정이 없습니다.
 - 카드를 누르면 뒤집히며 해당 서비스가 새 탭으로 열립니다.
 
-## 배포(Vercel)
+## 배포(GitHub Pages)
 
-Vercel → Add New → Project → 이 저장소 Import → Framework Preset은 **Other**, 빌드 명령은 비워 두고 Deploy.
-이후 `main`에 푸시하면 자동으로 다시 배포됩니다.
+주소: https://kimjs3176-prog.github.io/js-portfolio/
+
+- `main`에 푸시하면 `.github/workflows/pages.yml`이 `index.html`·`og.jpg`·`shots/`만 골라 GitHub Pages에 올립니다.
+- 처음 한 번만 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 고릅니다.
+- 페이지 안의 경로는 모두 상대 경로라 `/js-portfolio/` 아래에서도 그대로 동작합니다. 새 파일을 넣을 때도 `/`로 시작하는 경로는 쓰지 마세요.
 
 ## 스크린샷 갱신
 
