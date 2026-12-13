@@ -218,6 +218,22 @@ h2 em,h1 em{font-style:normal;color:var(--mint)}
 .formula span.op{color:var(--mint);font-family:var(--disp);font-size:34px}
 .formula .eq{color:var(--lime)}
 
+
+/* SLIDE 4 — 정책 맥락 (왜 지금) */
+.policy{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:54px}
+.policy .panel{padding:38px 40px 36px}
+.policy .when{font:600 16px var(--mono);color:var(--mint);letter-spacing:.1em}
+.policy h3{font-size:42px;margin:12px 0 6px;letter-spacing:-.045em}
+.policy .who{font-size:20px;color:var(--muted)}
+.policy .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.policy .kpis .num{font-size:64px;line-height:1;color:var(--ink)}
+.policy .kpis .num i{font-style:normal;font-size:28px;color:var(--mint);margin-left:4px}
+.policy .kpis p{margin:10px 0 0;font-size:18px;line-height:1.45;color:var(--muted)}
+.policy ul{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:20px;line-height:1.5}
+.policy li{padding-left:22px;position:relative;color:var(--ink)}
+.policy li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.bridge{margin-top:34px;display:flex;align-items:center;gap:22px;font-size:28px;font-weight:700;letter-spacing:-.03em}
+.bridge span{font:700 15px var(--mono);letter-spacing:.12em;color:var(--deep);background:var(--lime);padding:8px 12px;border-radius:8px}
 /* ===========================================
    SECTION 헤더(번호형)
    =========================================== */
@@ -465,7 +481,37 @@ h2 em,h1 em{font-style:normal;color:var(--mint)}
   </div>
   <div class="thesis reveal" style="--d:6">사람이 하던 '<span class="hl">찾고, 읽고, 풀어 쓰는 일</span>'을 AI가 먼저 하고, 사람은 확인한다.</div>
   <footer class="sf"><span>KOAT · 공공 AI 농식품 기술사업화 AX</span><span class="pg"></span></footer>
-  <aside class="notes">[1:30] 기술사업화의 병목은 공급이 아니라 연결입니다. 국가연구기관 여섯 곳이 등록을 유지하고 있는 특허만 7,829건인데, 기업은 이 특허를 찾기도, 읽기도, 판단하기도 어렵습니다. 그래서 출발점을 이렇게 잡았습니다. 사람이 하던 찾고 읽고 풀어 쓰는 일을 AI가 먼저 하고, 사람은 확인만 한다.</aside>
+  <aside class="notes">[1:00] 기술사업화의 병목은 공급이 아니라 연결입니다. 국가연구기관 여섯 곳이 등록을 유지하고 있는 특허만 7,829건인데, 기업은 이 특허를 찾기도, 읽기도, 판단하기도 어렵습니다. 그래서 출발점을 이렇게 잡았습니다. 사람이 하던 찾고 읽고 풀어 쓰는 일을 AI가 먼저 하고, 사람은 확인만 한다.</aside>
+</section>
+
+<!-- ======================= 04 왜 지금 (정책 맥락) ======================= -->
+<section class="slide dim" data-scene="field">
+  <p class="eyebrow reveal">왜 지금인가</p>
+  <h2 class="reveal" style="--d:1">정부도, 농업도 <em>AX로 간다</em></h2>
+  <div class="policy">
+    <div class="panel reveal" style="--d:2">
+      <div class="when">2026. 8. 25. 국무회의 · 행정안전부 등 관계부처 합동</div>
+      <h3>「AI 민주정부」 실현 전략</h3>
+      <div class="who">친절한 정부 · 함께하는 정부 · 유능한 정부</div>
+      <div class="kpis">
+        <div><div class="num"><span data-count="20000">0</span><i>명</i></div><p>AI 챔피언 양성<br>현장 적용 가능한 전문 인재</p></div>
+        <div><div class="num"><span data-count="5">0</span><i>대 분야</i></div><p>AI 대민 상담<br>복지·안전·세금·<b style="color:var(--lime)">농업</b>·식약</p></div>
+        <div><div class="num"><span data-count="47">0</span><i>개 부처</i></div><p>온AI 도입·확산<br>2026년 12월까지</p></div>
+      </div>
+    </div>
+    <div class="panel reveal" style="--d:3">
+      <div class="when">2026. 7. 27. 실시협약 · 농림축산식품부</div>
+      <h3>국가 농업AX플랫폼</h3>
+      <div class="who">민관 합작 · 연내 특수목적법인(SPC) 설립</div>
+      <div class="kpis">
+        <div><div class="num"><span data-count="7">0</span><i>곳</i></div><p>참여 기업·지방정부<br>전남광주통합특별시 컨소시엄</p></div>
+        <div style="grid-column:span 2"><ul><li>AI 영농 모델·솔루션 개발</li><li>AI 온실 조성 · 첨단 농기계 농작업 서비스</li><li>K-AI 스마트팜 선도모델 · 해외 진출</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="bridge reveal" style="--d:5"><span>오늘의 사례</span>정책이 키우려는 'AI로 현장 문제를 직접 푸는 실무자'를 기술사업화 현장에서 먼저 해 본 기록</div>
+  <footer class="sf"><span>출처: 행정안전부 등 관계부처 합동 보도자료(2026.8.26. 조간) · 농림축산식품부 보도자료(2026.7.27.)</span><span class="pg"></span></footer>
+  <aside class="notes">[1:00] 왜 지금 이 이야기를 하는지부터 짚겠습니다. 지난 8월 국무회의에서 정부는 'AI 민주정부' 전략을 내놓았습니다. 현장 문제를 AI로 직접 푸는 AI 챔피언을 2만 명 키우고, 농업을 포함한 5대 분야에 AI 상담을 붙이고, 온AI를 47개 부처로 넓힙니다. 농업 쪽에서는 7월에 국가 농업AX플랫폼 실시협약이 체결됐습니다. 정책이 키우려는 것이 결국 '현장 실무자가 AI로 직접 문제를 푸는 방식'인데, 오늘 사례들이 기술사업화 현장에서 그걸 먼저 해 본 기록입니다.</aside>
 </section>
 
 <!-- ======================= 04 사례 지도 ======================= -->
@@ -484,7 +530,7 @@ h2 em,h1 em{font-style:normal;color:var(--mint)}
   </div>
   <div class="formula reveal" style="--d:7"><span>공공데이터 API</span><span class="op">+</span><span>생성형 AI</span><span class="op">+</span><span>원문 대조</span><span class="op">+</span><span>사람의 확인</span><span class="op">=</span><span class="eq">현장에서 쓰이는 서비스</span></div>
   <footer class="sf"><span>KOAT · 공공 AI 농식품 기술사업화 AX</span><span class="pg"></span></footer>
-  <aside class="notes">[1:30] 네 가지 사례는 기술사업화 업무 흐름의 서로 다른 지점에 AI를 넣은 것입니다. 기술을 찾고 평가하는 단계, 알리는 단계, 국회와 정책에 대응하는 단계, 그리고 이 모든 일의 규칙인 내규를 고치는 단계입니다. 네 서비스 모두 같은 공식으로 만들었습니다. 공공데이터 API, 생성형 AI, 원문 대조, 사람의 확인.</aside>
+  <aside class="notes">[1:00] 네 가지 사례는 기술사업화 업무 흐름의 서로 다른 지점에 AI를 넣은 것입니다. 기술을 찾고 평가하는 단계, 알리는 단계, 국회와 정책에 대응하는 단계, 그리고 이 모든 일의 규칙인 내규를 고치는 단계입니다. 네 서비스 모두 같은 공식으로 만들었습니다. 공공데이터 API, 생성형 AI, 원문 대조, 사람의 확인.</aside>
 </section>
 
 <!-- ======================= 05 AIS 개요 ======================= -->
@@ -783,7 +829,7 @@ h2 em,h1 em{font-style:normal;color:var(--mint)}
     <div class="reveal" style="--d:4">농해수위 인사이트<span>ax-rosy-seven.vercel.app</span></div>
     <div class="reveal" style="--d:5">내규똑똑<span>reg-agent.vercel.app</span></div>
   </div>
-  <p class="credits reveal" style="--d:6">발표 자료: frontend-slides(MIT, Zara Zhang)의 고정 16:9 스테이지 · motion-ref(MIT, joepUI)의 데이터 모션 · anim-slides(MIT, Kehan Liu)의 '질문 먼저' 모션 원칙 · three.js(MIT)<br>시연 영상은 2026. 12. 8. 실제 서비스 화면을 녹화한 것입니다. 3D 건물은 사진을 바탕으로 형태를 재현했습니다.</p>
+  <p class="credits reveal" style="--d:6">발표 자료: frontend-slides(MIT, Zara Zhang)의 고정 16:9 스테이지 · motion-ref(MIT, joepUI)의 데이터 모션 · anim-slides(MIT, Kehan Liu)의 '질문 먼저' 모션 원칙 · three.js(MIT)<br>시연 영상은 2026. 12. 8. 실제 서비스 화면을 녹화한 것입니다. 3D 건물은 사진을 바탕으로 형태를 재현했습니다. 정책 맥락(4장)은 행정안전부·농림축산식품부 보도자료를 따랐습니다.</p>
   <aside class="notes">[0:30] 들어 주셔서 감사합니다. 네 서비스 모두 지금 바로 열어 보실 수 있습니다. 질문 받겠습니다.</aside>
 </section>
 
